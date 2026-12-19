@@ -59,14 +59,15 @@
 
   // ----- Apparition douce des éléments au défilement
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var els = document.querySelectorAll('.pj-item, .pp-video, .pp-texts > div, .pp-shots img, .pp-next, .ap-photo, .ap-text, .ap-soft, .ap-links, .ct-links a, .cv-sheet');
+    var els = document.querySelectorAll('.pp-back, .pp-title, .pp-meta, .pj-item, .pp-video, .pp-texts > div, .pp-shots img, .pp-next, .ap-photo, .ap-grid .kicker, .ap-title, .ap-sub, .ap-text, .ap-soft, .ap-links, .ct-grid .kicker, .ct-title, .ct-text, .ct-grid .label, .ct-mail, .ct-place, .ct-links a, .cv-back, .cv-head, .cv-sheet');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function (el, i) {
-      var r = el.getBoundingClientRect();
-      if (r.top < innerHeight * 0.92) { el.classList.add('rv'); el.style.transitionDelay = Math.min(i, 5) * 0.08 + 's'; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); }); }
-      else { el.classList.add('rv'); io.observe(el); }
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+    var first = [];
+    els.forEach(function (el) {
+      el.classList.add('rv');
+      if (el.getBoundingClientRect().top < innerHeight) first.push(el); else io.observe(el);
     });
+    first.forEach(function (el, i) { el.style.setProperty('--rv-d', Math.min(i, 12) * 0.07 + 's'); el.classList.add('in'); });
   }
 })();
