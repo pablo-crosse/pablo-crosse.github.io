@@ -56,4 +56,17 @@
       }).catch(function () { window.open(a.href, '_blank'); });
     });
   });
+
+  // ----- Apparition douce des éléments au défilement
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var els = document.querySelectorAll('.pj-item, .pp-video, .pp-texts > div, .pp-shots img, .pp-next, .ap-photo, .ap-text, .ap-soft, .ap-links, .ct-links a, .cv-sheet');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92) { el.classList.add('rv'); el.style.transitionDelay = Math.min(i, 5) * 0.08 + 's'; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); }); }
+      else { el.classList.add('rv'); io.observe(el); }
+    });
+  }
 })();
