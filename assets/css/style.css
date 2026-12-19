@@ -119,7 +119,7 @@ html:not([data-lang="en"]) .lang-sw .l-fr, html[data-lang="en"] .lang-sw .l-en {
 .pb-kicker { font-size: clamp(9px, .8vw, 13px); font-weight: 700; letter-spacing: .25em; text-transform: uppercase; margin-bottom: 4.5vh; }
 .pb-title { font-family: var(--anton); font-weight: 400; font-size: min(37vw, 64vh); line-height: .82; letter-spacing: -.01em; text-transform: uppercase; margin: 0; }
 .pb-sub { margin-top: 2.2vh; font-size: clamp(11px, 1.15vw, 18px); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5; }
-.pb-credits { position: absolute; left: 0; right: 0; bottom: 3.5vh; display: flex; justify-content: space-between; padding: 0 3vw; font-size: clamp(8px, .7vw, 11px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; line-height: 1.6; }
+.pb-credits { position: absolute; left: 0; right: 0; bottom: 3.5vh; display: flex; justify-content: space-between; padding: 0 3vw; font-size: clamp(11px, .9vw, 15px); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; line-height: 1.6; }
 .pb-credits > div { flex: 1; } .pb-credits > div:nth-child(2) { text-align: center; } .pb-credits > div:nth-child(3) { text-align: right; }
 .pb-credits a { color: inherit; text-decoration: none; }
 .pb-arrow { display: inline-block; margin-top: 6px; font-size: 1.4em; animation: pb-bounce 2.2s ease-in-out infinite; }
@@ -144,7 +144,7 @@ html:not([data-lang="en"]) .lang-sw .l-fr, html[data-lang="en"] .lang-sw .l-en {
   .pb-title { font-size: 34vw; }
   .pb-credits { justify-content: center; bottom: 6vh; }
   .pb-credits > div:nth-child(1), .pb-credits > div:nth-child(3) { display: none; }
-  .pb-credits > div:nth-child(2) { font-size: 11px; }
+  .pb-credits > div:nth-child(2) { font-size: 12.5px; }
 }
 
 /* ---------- Grille Projets ---------- */
