@@ -221,7 +221,7 @@ html:not([data-lang="en"]) .lang-sw .l-fr, html[data-lang="en"] .lang-sw .l-en {
 .ap-links a { display: inline-flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 3px; transition: color .25s, border-color .25s; }
 .ap-links a:hover { color: var(--rouge); border-color: var(--rouge); }
 .ap-links svg, .ct-links svg { width: 15px; height: 15px; flex: none; }
-@media (min-width: 801px) { .ap-links { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(.55rem, .7vw, .74rem); gap: .8rem clamp(.45rem, .8vw, 1.1rem); } }
+@media (min-width: 801px) { .ap-links { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(.62rem, .9vw, .95rem); gap: .8rem clamp(.55rem, 1vw, 1.3rem); } .ap-links svg { width: 1.2em; height: 1.2em; } }
 @media (max-width: 800px) { .ap-page { padding-top: 92px; } .ap-grid { grid-template-columns: 1fr; gap: 6vh; } }
 
 .ap-links { margin-top: 2.6rem; }
