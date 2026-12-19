@@ -227,6 +227,8 @@ html:not([data-lang="en"]) .lang-sw .l-fr, html[data-lang="en"] .lang-sw .l-en {
 .ap-links { margin-top: 2.6rem; }
 .ap-links a.ap-cvlink { color: var(--rouge); border-color: var(--rouge); }
 .ap-links a.ap-cvlink:hover { color: #fff; border-color: #fff; }
+.ap-links a.ap-cvlink i { font-style: normal; letter-spacing: 0; transition: transform .25s; }
+.ap-links a.ap-cvlink:hover i { transform: translateX(3px); }
 
 /* ---------- Contact ---------- */
 .ct-page { max-width: 1180px; margin: 0 auto; padding: 18vh 4vw 12vh; }
