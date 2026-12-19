@@ -68,6 +68,6 @@
       el.classList.add('rv');
       if (el.getBoundingClientRect().top < innerHeight) first.push(el); else io.observe(el);
     });
-    first.forEach(function (el, i) { el.style.setProperty('--rv-d', Math.min(i, 12) * 0.07 + 's'); el.classList.add('in'); });
+    first.forEach(function (el, i) { el.style.setProperty('--rv-d', Math.min(i, 12) * (document.querySelector('.ct-page') ? 0.035 : 0.07) + 's'); el.classList.add('in'); });
   }
 })();

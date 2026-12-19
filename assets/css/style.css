@@ -252,8 +252,7 @@ html:not([data-lang="en"]) .lang-sw .l-fr, html[data-lang="en"] .lang-sw .l-en {
 .ct-links a:hover { color: var(--rouge); padding-left: .5rem; }
 .ct-links a:hover .arr { opacity: 1; transform: translateX(-.2rem); }
 @media (max-width: 800px) {
-  html:has(.ct-page), html:has(.ct-page) body { overscroll-behavior-y: auto; }
-  .ct-page { min-height: calc(100svh + 1px); display: flex; flex-direction: column; justify-content: flex-end; padding: 86px 5vw 0; }
+  .ct-page { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 86px 5vw 0; }
   .ct-grid { grid-template-columns: 1fr; gap: 6vh; }
   .ct-title { font-size: 19vw; margin-bottom: 1.4rem; }
   .ct-text { font-size: .95rem; line-height: 1.55; margin-bottom: 1.6rem; }
@@ -283,6 +282,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rouge); outline
 /* ---------- Apparition au défilement ---------- */
 .rv { opacity: 0; }
 .rv.in { opacity: 1; animation: rv-in 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--rv-d, 0s); }
+.ct-page .rv.in { animation-name: rv-in-soft; animation-duration: .7s; }
+@keyframes rv-in-soft { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes rv-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rv, .rv.in { opacity: 1; animation: none; } }
 
