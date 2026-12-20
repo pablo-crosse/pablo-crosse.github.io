@@ -84,6 +84,13 @@
       el.classList.add('rv');
       if (el.getBoundingClientRect().top < innerHeight) first.push(el); else io.observe(el);
     });
-    first.forEach(function (el, i) { el.style.setProperty('--rv-d', Math.min(i, 12) * (document.querySelector('.ct-page') ? 0.035 : 0.07) + 's'); el.classList.add('in'); });
+    first.forEach(function (el, i) { el.style.setProperty('--rv-d', Math.min(i, 6) * (document.querySelector('.ct-page') ? 0.035 : 0.05) + 's'); el.classList.add('in'); });
+    // une fois apparu, on retire l'animation : sinon son état final bloque les effets de survol (zoom des projets, feuille du CV)
+    document.addEventListener('animationend', function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains('rv') && /^rv-in/.test(e.animationName)) { t.classList.remove('rv', 'in'); t.style.removeProperty('--rv-d'); }
+    });
   }
+  // Safari iOS n'applique :active (retour au toucher) que si la page écoute touchstart
+  document.addEventListener('touchstart', function () {}, { passive: true });
 })();
