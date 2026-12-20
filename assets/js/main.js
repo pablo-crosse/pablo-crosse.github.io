@@ -91,6 +91,14 @@
       if (t.classList && t.classList.contains('rv') && /^rv-in/.test(e.animationName)) { t.classList.remove('rv', 'in'); t.style.removeProperty('--rv-d'); }
     });
   }
+  // Accueil : un clic sur « Showreel 2026 ↓ » descend jusqu'au showreel (le défilement marche toujours)
+  document.querySelectorAll('.pb-reel').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
   // Safari iOS n'applique :active (retour au toucher) que si la page écoute touchstart
   document.addEventListener('touchstart', function () {}, { passive: true });
 })();
